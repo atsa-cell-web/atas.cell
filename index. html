@@ -1,1 +1,1046 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATSA CELL — Servis HP & Printer Profesional Pekalongan</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Outfit (Display Futuristik) & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#030917',
+                            card: '#0A1428',
+                            navy: '#062654',
+                            blue: '#0066FF',
+                            cyan: '#00E5FF',
+                            yellow: '#FFD600',
+                            red: '#FF2E4D',
+                        }
+                    },
+                    animation: {
+                        'marquee': 'marquee 25s linear infinite',
+                        'float': 'float 5s ease-in-out infinite',
+                        'glow-pulse': 'glowPulse 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        glowPulse: {
+                            '0%, 100%': { opacity: '0.6' },
+                            '50%': { opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Latar belakang grid teknologi halus */
+        .bg-tech-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        }
+
+        /* Efek Glassmorphism */
+        .glass {
+            background: rgba(10, 20, 40, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-strong {
+            background: rgba(6, 15, 34, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        /* Animasi Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030917;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E3A8A;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FFD600;
+        }
+    </style>
+</head>
+<body class="bg-cyber-bg text-slate-200 font-sans antialiased selection:bg-cyber-yellow selection:text-cyber-bg overflow-x-hidden">
+
+    <!-- Efek Cahaya Ambient Latar Belakang -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 -left-20 w-[500px] h-[500px] bg-cyber-blue/20 rounded-full blur-[120px]"></div>
+        <div class="absolute top-1/3 -right-32 w-[450px] h-[450px] bg-cyber-yellow/10 rounded-full blur-[130px]"></div>
+        <div class="absolute bottom-0 left-1/3 w-[500px] h-[400px] bg-cyber-cyan/10 rounded-full blur-[130px]"></div>
+    </div>
+
+    <!-- Floating Glass Navbar -->
+    <header class="fixed top-0 inset-x-0 z-50 px-4 pt-4">
+        <div class="max-w-7xl mx-auto glass-strong rounded-2xl px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between shadow-2xl shadow-black/50">
+            
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="relative bg-gradient-to-br from-cyber-yellow to-amber-500 text-cyber-bg px-3.5 py-2 rounded-xl flex items-center gap-2 font-display font-black text-lg sm:text-xl shadow-lg shadow-cyber-yellow/25 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-walkie-talkie"></i>
+                    <span>ATSA CELL</span>
+                </div>
+                <div class="hidden lg:flex flex-col">
+                    <span class="text-xs font-bold text-white flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-green-400 animate-ping"></span>
+                        Siap Melayani Hari Ini
+                    </span>
+                    <span class="text-[11px] text-slate-400">Tirto Samborejo, Pekalongan</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-300">
+                <a href="#layanan" class="hover:text-cyber-yellow transition-colors">Layanan</a>
+                <a href="#promo" class="hover:text-cyber-yellow transition-colors flex items-center gap-1.5">
+                    Promo LCD
+                    <span class="bg-cyber-red text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded-md">HOT</span>
+                </a>
+                <a href="#keunggulan" class="hover:text-cyber-yellow transition-colors">Keunggulan</a>
+                <a href="#testimoni" class="hover:text-cyber-yellow transition-colors">Testimoni</a>
+                <a href="#konsultasi" class="hover:text-cyber-yellow transition-colors">Booking</a>
+            </nav>
+
+            <!-- CTA & Mobile Toggle -->
+            <div class="flex items-center gap-2.5">
+                <a href="https://wa.me/6287824906090?text=Halo%20ATSA%20CELL,%20saya%20ingin%20konsultasi%20servis%20HP/Printer." target="_blank" rel="noopener noreferrer"
+                   class="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-green-500/25 transition-all hover:scale-105">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span class="hidden sm:inline">0878-2490-6090</span>
+                    <span class="sm:hidden">Chat WA</span>
+                </a>
+                <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden max-w-7xl mx-auto mt-2 glass-strong rounded-2xl p-4 space-y-1.5 shadow-2xl">
+            <div class="text-xs text-cyber-yellow font-semibold px-3 py-2 border-b border-white/10 flex items-center gap-2">
+                <i class="fa-solid fa-location-dot text-cyber-red"></i> Tirto Samborejo, Pekalongan
+            </div>
+            <a href="#layanan" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/10">Layanan Servis HP & Printer</a>
+            <a href="#promo" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/10 text-cyber-yellow">Promo LCD Mulai Rp170.000</a>
+            <a href="#keunggulan" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/10">Keunggulan & Free Jemput</a>
+            <a href="#testimoni" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/10">Testimoni Pelanggan</a>
+            <a href="#konsultasi" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-bold bg-cyber-yellow text-cyber-bg text-center mt-2">Form Booking & Konsultasi Gratis</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative z-10 bg-tech-grid pt-28 sm:pt-36 pb-16 lg:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Kolom Kiri: Copywriting & Aksi -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <!-- Pill Badges -->
+                    <div class="inline-flex flex-wrap justify-center lg:justify-start items-center gap-2.5">
+                        <span class="glass px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-blue-200 flex items-center gap-2">
+                            <i class="fa-solid fa-location-dot text-cyber-red"></i> Tirto Samborejo, Pekalongan
+                        </span>
+                        <span class="bg-cyber-yellow/15 border border-cyber-yellow/40 text-cyber-yellow px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold flex items-center gap-2">
+                            <i class="fa-solid fa-motorcycle"></i> FREE JEMPUT (Area Tertentu)
+                        </span>
+                    </div>
+
+                    <!-- Headline Futuristik -->
+                    <h1 class="font-display font-black text-4xl sm:text-6xl lg:text-7xl leading-[1.08] tracking-tight text-white">
+                        SERVIS HP & <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-yellow via-amber-300 to-yellow-500">
+                            SERVIS PRINTER
+                        </span>
+                    </h1>
+
+                    <p class="text-xl sm:text-2xl font-display font-bold italic text-cyber-cyan">
+                        "Solusi Cepat, Harga Bersahabat!"
+                    </p>
+
+                    <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Layar HP pecah, baterai drop, mati total, atau printer kantor error & tidak bisa cetak? Serahkan pada teknisi ahli <strong class="text-white">ATSA CELL</strong>. Pengerjaan presisi, transparan, dan <span class="text-cyber-yellow font-semibold">Konsultasi 100% Gratis</span>.
+                    </p>
+
+                    <!-- Tombol CTA -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#konsultasi"
+                           class="w-full sm:w-auto bg-gradient-to-r from-cyber-yellow to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-cyber-bg font-display font-black text-base sm:text-lg px-8 py-4 rounded-2xl shadow-xl shadow-cyber-yellow/25 flex items-center justify-center gap-3 transition-all hover:-translate-y-1">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>Booking Servis Sekarang</span>
+                        </a>
+                        <a href="https://wa.me/6287824906090?text=Halo%20ATSA%20CELL,%20saya%20mau%20konsultasi%20gratis." target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto glass hover:bg-white/10 text-white font-bold text-base sm:text-lg px-8 py-4 rounded-2xl flex items-center justify-center gap-2.5 transition-all hover:-translate-y-1">
+                            <i class="fa-brands fa-whatsapp text-green-400 text-xl"></i>
+                            <span>Konsultasi Gratis</span>
+                        </a>
+                    </div>
+
+                    <!-- Mini Stats -->
+                    <div class="pt-6 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 border-t border-white/10">
+                        <div>
+                            <p class="font-display font-black text-2xl sm:text-3xl text-white">170<span class="text-cyber-yellow">rb</span></p>
+                            <p class="text-xs text-slate-400">Ganti LCD Mulai</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-black text-2xl sm:text-3xl text-white">FREE</p>
+                            <p class="text-xs text-slate-400">Tempered Glass</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-black text-2xl sm:text-3xl text-cyber-cyan">4.9★</p>
+                            <p class="text-xs text-slate-400">Kepuasan Pelanggan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Showcase Visual Cyber Bento -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md">
+                        <!-- Glow Ring -->
+                        <div class="absolute -inset-1 bg-gradient-to-r from-cyber-blue via-cyber-cyan to-cyber-yellow rounded-[2rem] blur opacity-35 animate-glow-pulse"></div>
+                        
+                        <!-- Main Card -->
+                        <div class="relative glass-strong rounded-[2rem] p-3 shadow-2xl">
+                            <div class="relative rounded-3xl overflow-hidden aspect-[4/3] bg-cyber-navy">
+                                <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80"
+                                     onerror="this.src='https://placehold.co/800x600/062654/FFD600?text=ATSA+CELL+Tech+Lab'"
+                                     alt="Teknisi Servis HP ATSA CELL"
+                                     class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-cyber-bg via-transparent to-transparent"></div>
+                                <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                                    <div>
+                                        <span class="bg-cyber-blue text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg">Tech Workshop</span>
+                                        <p class="font-display font-bold text-white text-base mt-1">Perbaikan Presisi & Bergaransi</p>
+                                    </div>
+                                    <div class="w-10 h-10 rounded-full bg-cyber-yellow text-cyber-bg flex items-center justify-center font-bold shadow-lg">
+                                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Mini Cards inside Showcase -->
+                            <div class="grid grid-cols-2 gap-3 mt-3">
+                                <div class="bg-white/5 border border-white/10 rounded-2xl p-3 flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-cyber-yellow/20 text-cyber-yellow flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-mobile-screen-button text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-extrabold text-white">Servis HP</p>
+                                        <p class="text-[11px] text-slate-400">LCD, Cas, IC, dll</p>
+                                    </div>
+                                </div>
+                                <div class="bg-white/5 border border-white/10 rounded-2xl p-3 flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-cyber-cyan/20 text-cyber-cyan flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-print text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-extrabold text-white">Servis Printer</p>
+                                        <p class="text-[11px] text-slate-400">Cleaning, WiFi, dll</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge Promo -->
+                        <div class="absolute -top-5 -right-3 sm:-right-6 bg-gradient-to-br from-cyber-red to-rose-700 text-white px-4 py-3 rounded-2xl shadow-2xl border-2 border-cyber-yellow animate-float">
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-yellow-200">Promo Spesial</p>
+                            <p class="font-display font-black text-2xl leading-none mt-0.5">Rp170.000</p>
+                            <p class="text-[10px] font-extrabold bg-white text-cyber-red px-2 py-0.5 rounded-md mt-1.5 text-center">+ FREE TEMPERED GLASS</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Running Marquee Ticker -->
+    <div class="relative z-10 bg-cyber-yellow text-cyber-bg py-3.5 overflow-hidden border-y-2 border-amber-300 shadow-lg">
+        <div class="flex whitespace-nowrap animate-marquee font-display font-black text-sm sm:text-base tracking-wide uppercase">
+            <span class="mx-6"><i class="fa-solid fa-bolt mr-2"></i>SERVIS HP PROFESIONAL</span>
+            <span class="mx-6">•</span>
+            <span class="mx-6"><i class="fa-solid fa-gift mr-2"></i>GANTI LCD MULAI RP170.000 + FREE TEMPERED GLASS</span>
+            <span class="mx-6">•</span>
+            <span class="mx-6"><i class="fa-solid fa-print mr-2"></i>SERVIS & CLEANING PRINTER</span>
+            <span class="mx-6">•</span>
+            <span class="mx-6"><i class="fa-solid fa-motorcycle mr-2"></i>FREE JEMPUT AREA PEKALONGAN</span>
+            <span class="mx-6">•</span>
+            <span class="mx-6"><i class="fa-brands fa-whatsapp mr-2"></i>KONSULTASI GRATIS: 0878-2490-6090</span>
+            <span class="mx-6">•</span>
+            <!-- Duplikasi untuk loop mulus -->
+            <span class="mx-6"><i class="fa-solid fa-bolt mr-2"></i>SERVIS HP PROFESIONAL</span>
+            <span class="mx-6">•</span>
+            <span class="mx-6"><i class="fa-solid fa-gift mr-2"></i>GANTI LCD MULAI RP170.000 + FREE TEMPERED GLASS</span>
+            <span class="mx-6">•</span>
+            <span class="mx-6"><i class="fa-solid fa-print mr-2"></i>SERVIS & CLEANING PRINTER</span>
+            <span class="mx-6">•</span>
+            <span class="mx-6"><i class="fa-solid fa-motorcycle mr-2"></i>FREE JEMPUT AREA PEKALONGAN</span>
+            <span class="mx-6">•</span>
+            <span class="mx-6"><i class="fa-brands fa-whatsapp mr-2"></i>KONSULTASI GRATIS: 0878-2490-6090</span>
+            <span class="mx-6">•</span>
+        </div>
+    </div>
+
+    <!-- Section Layanan (Bento Dark-Tech Cards) -->
+    <section id="layanan" class="relative z-10 py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-3 reveal">
+            <span class="inline-block bg-cyber-blue/20 border border-cyber-blue/40 text-cyber-cyan font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full">
+                Layanan Spesialis Kami
+            </span>
+            <h2 class="font-display font-black text-3xl sm:text-5xl text-white">
+                Perbaikan Cepat & <span class="text-cyber-yellow">Tuntas</span>
+            </h2>
+            <p class="text-slate-400 text-base sm:text-lg">
+                Kami menangani berbagai kerusakan smartphone maupun printer dengan peralatan standar teknisi modern.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- Kartu Servis HP -->
+            <div class="reveal group glass rounded-[2rem] p-6 sm:p-8 hover:border-cyber-yellow/60 transition-all duration-300 relative overflow-hidden flex flex-col justify-between">
+                <div class="absolute -top-24 -right-24 w-48 h-48 bg-cyber-yellow/10 rounded-full blur-3xl group-hover:bg-cyber-yellow/20 transition-all"></div>
+
+                <div>
+                    <div class="flex items-center justify-between gap-4 mb-6">
+                        <div class="inline-flex items-center gap-3 bg-gradient-to-r from-cyber-yellow to-amber-500 text-cyber-bg px-5 py-2.5 rounded-2xl font-display font-black text-xl shadow-lg shadow-cyber-yellow/20">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                            <span>Servis HP</span>
+                        </div>
+                        <span class="bg-cyber-red/20 border border-cyber-red/50 text-rose-300 text-xs font-extrabold px-3 py-1 rounded-full">
+                            FREE TEMPERED GLASS
+                        </span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="bg-white/5 hover:bg-white/10 border border-white/10 p-4 rounded-2xl flex items-start gap-3.5 transition-colors">
+                            <div class="w-8 h-8 rounded-xl bg-cyber-yellow text-cyber-bg flex items-center justify-center shrink-0 font-bold mt-0.5">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Ganti LCD / Layar</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Layar pecah, bergaris, blank, atau touchscreen macet. <span class="text-cyber-yellow font-semibold">(FREE Tempered Glass)</span></p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white/5 hover:bg-white/10 border border-white/10 p-4 rounded-2xl flex items-start gap-3.5 transition-colors">
+                            <div class="w-8 h-8 rounded-xl bg-cyber-yellow/20 text-cyber-yellow flex items-center justify-center shrink-0 font-bold mt-0.5">
+                                <i class="fa-solid fa-plug"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Ganti Connector (Charger)</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Solusi HP tidak bisa dicas, cas longgar, atau pengisian daya lambat.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white/5 hover:bg-white/10 border border-white/10 p-4 rounded-2xl flex items-start gap-3.5 transition-colors">
+                            <div class="w-8 h-8 rounded-xl bg-cyber-yellow/20 text-cyber-yellow flex items-center justify-center shrink-0 font-bold mt-0.5">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-cyber-yellow italic text-base">Ganti / Servis Komponen HP</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Baterai kembung/drop, speaker sember, mic mati, kamera buram, dll.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white/5 hover:bg-white/10 border border-white/10 p-4 rounded-2xl flex items-start gap-3.5 transition-colors">
+                            <div class="w-8 h-8 rounded-xl bg-cyber-yellow/20 text-cyber-yellow flex items-center justify-center shrink-0 font-bold mt-0.5">
+                                <i class="fa-solid fa-power-off"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Perbaikan Tombol (Power, Volume, dll)</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Tombol keras, mendem, lepas, atau fleksibel tombol putus.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white/5 hover:bg-white/10 border border-white/10 p-4 rounded-2xl flex items-start gap-3.5 transition-colors">
+                            <div class="w-8 h-8 rounded-xl bg-cyber-yellow/20 text-cyber-yellow flex items-center justify-center shrink-0 font-bold mt-0.5">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Dll. (Software, Lupa Pola, Mati Total)</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Bootloop, lupa sandi/akun, terkena air, hingga pengecekan mesin.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-7 pt-6 border-t border-white/10">
+                    <button onclick="selectService('Servis HP')"
+                            class="w-full bg-white hover:bg-cyber-yellow text-cyber-bg font-display font-black py-4 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg hover:scale-[1.02]">
+                        <span>Pesan Servis HP Sekarang</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kartu Servis Printer -->
+            <div class="reveal group glass rounded-[2rem] p-6 sm:p-8 hover:border-cyber-cyan/60 transition-all duration-300 relative overflow-hidden flex flex-col justify-between">
+                <div class="absolute -top-24 -right-24 w-48 h-48 bg-cyber-cyan/10 rounded-full blur-3xl group-hover:bg-cyber-cyan/20 transition-all"></div>
+
+                <div>
+                    <div class="flex items-center justify-between gap-4 mb-6">
+                        <div class="inline-flex items-center gap-3 bg-gradient-to-r from-cyber-blue to-cyber-cyan text-white px-5 py-2.5 rounded-2xl font-display font-black text-xl shadow-lg shadow-cyber-cyan/20">
+                            <i class="fa-solid fa-print"></i>
+                            <span>Servis Printer</span>
+                        </div>
+                        <span class="bg-cyber-cyan/15 border border-cyber-cyan/40 text-cyber-cyan text-xs font-extrabold px-3 py-1 rounded-full">
+                            KANTOR & RUMAH
+                        </span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="bg-white/5 hover:bg-white/10 border border-white/10 p-4 rounded-2xl flex items-start gap-3.5 transition-colors">
+                            <div class="w-8 h-8 rounded-xl bg-cyber-cyan text-cyber-bg flex items-center justify-center shrink-0 font-bold mt-0.5">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Perbaikan Printer (Tidak Bisa Print)</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Lampu indikator blinking, kertas macet (paper jam), atau tidak terdeteksi.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white/5 hover:bg-white/10 border border-white/10 p-4 rounded-2xl flex items-start gap-3.5 transition-colors">
+                            <div class="w-8 h-8 rounded-xl bg-cyber-cyan/20 text-cyber-cyan flex items-center justify-center shrink-0 font-bold mt-0.5">
+                                <i class="fa-solid fa-droplet"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Cleaning Printer</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Head cleaning mendalam agar hasil cetak kembali tajam & tidak bergaris.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white/5 hover:bg-white/10 border border-white/10 p-4 rounded-2xl flex items-start gap-3.5 transition-colors">
+                            <div class="w-8 h-8 rounded-xl bg-cyber-cyan/20 text-cyber-cyan flex items-center justify-center shrink-0 font-bold mt-0.5">
+                                <i class="fa-solid fa-gears"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Ganti Sparepart (Optional)</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Penggantian roller penarik kertas, cartridge, selang infus, sensor, dll.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white/5 hover:bg-white/10 border border-white/10 p-4 rounded-2xl flex items-start gap-3.5 transition-colors">
+                            <div class="w-8 h-8 rounded-xl bg-cyber-cyan/20 text-cyber-cyan flex items-center justify-center shrink-0 font-bold mt-0.5">
+                                <i class="fa-solid fa-wifi"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Setting Printer (USB / WIFI)</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Instalasi driver laptop/PC, koneksi WiFi, & sharing printer jaringan kantor.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white/5 hover:bg-white/10 border border-white/10 p-4 rounded-2xl flex items-start gap-3.5 transition-colors">
+                            <div class="w-8 h-8 rounded-xl bg-cyber-cyan/20 text-cyber-cyan flex items-center justify-center shrink-0 font-bold mt-0.5">
+                                <i class="fa-solid fa-rotate-right"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Dll. (Resetter Ink Pad / Absorber)</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Reset printer Epson/Canon/HP yang error minta reset bantalan tinta.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-7 pt-6 border-t border-white/10">
+                    <button onclick="selectService('Servis Printer')"
+                            class="w-full bg-white hover:bg-cyber-cyan text-cyber-bg font-display font-black py-4 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg hover:scale-[1.02]">
+                        <span>Pesan Servis Printer Sekarang</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Spotlight Promo LCD (Interactive Cyber Card) -->
+    <section id="promo" class="relative z-10 py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+        <div class="relative rounded-[2.5rem] p-[2px] bg-gradient-to-r from-cyber-yellow via-cyber-red to-cyber-cyan shadow-2xl">
+            <div class="bg-gradient-to-br from-cyber-card via-cyber-navy to-cyber-bg rounded-[2.4rem] p-6 sm:p-10 lg:p-12 overflow-hidden relative">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+                    <!-- Kiri: Info Harga -->
+                    <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 bg-cyber-red text-white text-xs sm:text-sm font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider shadow-lg shadow-cyber-red/30">
+                            <i class="fa-solid fa-fire"></i> Perbaikan LCD Free Tempered Glass!
+                        </div>
+
+                        <div>
+                            <p class="text-slate-300 font-display font-bold text-xl sm:text-2xl">Harga LCD Mulai</p>
+                            <div class="flex flex-wrap items-baseline justify-center lg:justify-start gap-3 mt-1">
+                                <span class="font-display font-black text-5xl sm:text-7xl text-white tracking-tight drop-shadow-[0_0_25px_rgba(255,214,0,0.35)]">
+                                    Rp170.000
+                                </span>
+                                <span class="text-cyber-yellow font-bold text-base sm:text-lg">(Kecuali AMOLED)</span>
+                            </div>
+                        </div>
+
+                        <div class="inline-flex items-center gap-2.5 bg-cyber-yellow/15 border border-cyber-yellow/50 text-cyber-yellow font-extrabold px-5 py-2.5 rounded-2xl text-sm sm:text-base">
+                            <i class="fa-solid fa-gift text-lg"></i>
+                            <span>BONUS LANGSUNG + FREE TEMPERED GLASS!</span>
+                        </div>
+                    </div>
+
+                    <!-- Kanan: Quick Brand Picker & Cek Harga -->
+                    <div class="lg:col-span-5 glass-strong p-6 rounded-3xl space-y-4">
+                        <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass-dollar text-cyber-yellow"></i>
+                            Cek Harga LCD Tipe HP Kamu
+                        </h3>
+                        
+                        <!-- Pill Merk Cepat -->
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="pilihMerk('Oppo ')" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-cyber-yellow hover:text-cyber-bg text-xs font-bold transition-colors">Oppo</button>
+                            <button type="button" onclick="pilihMerk('Vivo ')" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-cyber-yellow hover:text-cyber-bg text-xs font-bold transition-colors">Vivo</button>
+                            <button type="button" onclick="pilihMerk('Xiaomi / Redmi ')" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-cyber-yellow hover:text-cyber-bg text-xs font-bold transition-colors">Xiaomi</button>
+                            <button type="button" onclick="pilihMerk('Samsung ')" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-cyber-yellow hover:text-cyber-bg text-xs font-bold transition-colors">Samsung</button>
+                            <button type="button" onclick="pilihMerk('Realme ')" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-cyber-yellow hover:text-cyber-bg text-xs font-bold transition-colors">Realme</button>
+                            <button type="button" onclick="pilihMerk('Infinix ')" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-cyber-yellow hover:text-cyber-bg text-xs font-bold transition-colors">Infinix</button>
+                        </div>
+
+                        <div class="space-y-3">
+                            <input type="text" id="tipe-hp-input" placeholder="Ketik Merk & Tipe HP (misal: Redmi Note 10)..."
+                                   class="w-full px-4 py-3.5 rounded-xl bg-cyber-bg/90 border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyber-yellow focus:ring-2 focus:ring-cyber-yellow/30">
+                            <button onclick="cekHargaLCD()"
+                                    class="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white font-display font-extrabold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-green-500/25 transition-all">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>Tanya Harga LCD via WA</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Keunggulan (4 Bento Cards) -->
+    <section id="keunggulan" class="relative z-10 py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+            
+            <div class="glass p-6 rounded-3xl hover:border-cyber-cyan/50 transition-all hover:-translate-y-1.5 text-center space-y-3">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-cyber-blue/20 border border-cyber-blue/40 text-cyber-cyan flex items-center justify-center text-3xl">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-white">Pelayanan Profesional</h3>
+                <p class="text-sm text-slate-400">Diagnosa jujur & transparan, dikerjakan langsung oleh teknisi berpengalaman.</p>
+            </div>
+
+            <div class="glass p-6 rounded-3xl hover:border-cyber-cyan/50 transition-all hover:-translate-y-1.5 text-center space-y-3">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-cyber-blue/20 border border-cyber-blue/40 text-cyber-cyan flex items-center justify-center text-3xl">
+                    <i class="fa-solid fa-stopwatch"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-white">Proses Cepat</h3>
+                <p class="text-sm text-slate-400">Pengerjaan sat-set dan tepat waktu. Ganti LCD & servis ringan bisa ditunggu.</p>
+            </div>
+
+            <div class="glass p-6 rounded-3xl hover:border-cyber-cyan/50 transition-all hover:-translate-y-1.5 text-center space-y-3">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-cyber-blue/20 border border-cyber-blue/40 text-cyber-cyan flex items-center justify-center text-3xl">
+                    <i class="fa-solid fa-thumbs-up"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-white">Hasil Berkualitas</h3>
+                <p class="text-sm text-slate-400">Menggunakan sparepart pilihan & uji kualitas menyeluruh sebelum diserahkan.</p>
+            </div>
+
+            <div class="bg-gradient-to-br from-cyber-yellow to-amber-500 text-cyber-bg p-6 rounded-3xl shadow-xl shadow-cyber-yellow/20 hover:-translate-y-1.5 transition-all text-center space-y-3">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-cyber-bg text-cyber-yellow flex items-center justify-center text-3xl shadow-md">
+                    <i class="fa-solid fa-motorcycle"></i>
+                </div>
+                <h3 class="font-display font-black text-lg">Free Jemput</h3>
+                <p class="text-sm font-semibold text-cyber-bg/85">Gratis layanan antar-jemput unit servis untuk area tertentu di Pekalongan!</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section Testimoni Pelanggan -->
+    <section id="testimoni" class="relative z-10 py-20 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal">
+                <div class="max-w-2xl space-y-3">
+                    <span class="inline-block bg-cyber-yellow/15 border border-cyber-yellow/40 text-cyber-yellow font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full">
+                        Testimoni Asli
+                    </span>
+                    <h2 class="font-display font-black text-3xl sm:text-5xl text-white">
+                        Dipercaya Warga <span class="text-cyber-yellow">Pekalongan</span>
+                    </h2>
+                    <p class="text-slate-400 text-base">
+                        Pengalaman nyata pelanggan yang telah memperbaiki HP dan Printer mereka di ATSA CELL.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4">
+                    <div class="glass px-5 py-3 rounded-2xl flex items-center gap-3">
+                        <div class="text-cyber-yellow text-3xl font-display font-black">4.9</div>
+                        <div class="text-xs">
+                            <div class="text-cyber-yellow flex gap-0.5">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-slate-400">Rating Kepuasan</span>
+                        </div>
+                    </div>
+                    <button onclick="bukaModalTestimoni()"
+                            class="bg-cyber-yellow hover:bg-amber-400 text-cyber-bg font-display font-black px-5 py-3.5 rounded-2xl text-sm flex items-center gap-2 shadow-lg shadow-cyber-yellow/20 transition-all hover:scale-105">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span>Tulis Ulasan</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Testimoni -->
+            <div id="testimoni-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                
+                <!-- Testimoni 1 -->
+                <div class="glass p-6 rounded-3xl hover:border-white/25 transition-all flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex text-cyber-yellow text-sm gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="bg-cyber-yellow/15 text-cyber-yellow text-[11px] font-bold px-2.5 py-1 rounded-full">Ganti LCD HP</span>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed italic">
+                            "Ganti LCD Redmi Note 10 di sini cepet banget, cuma nunggu bentar langsung jadi! Harganya ramah di kantong, dan beneran dikasih bonus Tempered Glass gratis. Mantap ATSA CELL!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cyber-yellow to-amber-500 text-cyber-bg font-display font-black flex items-center justify-center text-sm shrink-0">AR</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-white">Ahmad Rifai</h4>
+                            <p class="text-xs text-slate-400">Warga Tirto, Pekalongan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimoni 2 -->
+                <div class="glass p-6 rounded-3xl hover:border-white/25 transition-all flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex text-cyber-yellow text-sm gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="bg-cyber-cyan/15 text-cyber-cyan text-[11px] font-bold px-2.5 py-1 rounded-full">Servis Printer</span>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed italic">
+                            "Printer Epson kantor mendadak blinking & tinta hitamnya nggak keluar padahal mau buat cetak laporan. Langsung dijemput ke lokasi, dibersihin & disetting ulang. Hasil print tajam lagi!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cyber-blue to-cyber-cyan text-white font-display font-black flex items-center justify-center text-sm shrink-0">SN</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-white">Siti Nurhaliza</h4>
+                            <p class="text-xs text-slate-400">Admin Kantor, Samborejo</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimoni 3 -->
+                <div class="glass p-6 rounded-3xl hover:border-white/25 transition-all flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex text-cyber-yellow text-sm gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="bg-cyber-yellow/15 text-cyber-yellow text-[11px] font-bold px-2.5 py-1 rounded-full">Ganti Connector</span>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed italic">
+                            "HP nggak bisa dicas sama sekali, kirain harus ganti mesin. Setelah dicek teknisi ATSA CELL ternyata cuma kotor & connector chargernya aja yang perlu diganti. Jujur dan amanah banget!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cyber-yellow to-amber-500 text-cyber-bg font-display font-black flex items-center justify-center text-sm shrink-0">DP</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-white">Dimas Pratama</h4>
+                            <p class="text-xs text-slate-400">Pelanggan Pekalongan Barat</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Booking & Konsultasi WhatsApp -->
+    <section id="konsultasi" class="relative z-10 py-20 border-t border-white/10 bg-tech-grid">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start reveal">
+                
+                <!-- Kiri: Kontak & Alamat -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-cyber-cyan font-bold text-xs uppercase tracking-widest">Hubungi Kami</span>
+                        <h2 class="font-display font-black text-3xl sm:text-4xl text-white mt-1">Konsultasi Gratis!</h2>
+                        <p class="text-slate-400 mt-2 text-sm sm:text-base">
+                            Tanyakan keluhan perangkat Anda terlebih dahulu sebelum servis. Admin ATSA CELL siap membantu via WhatsApp.
+                        </p>
+                    </div>
+
+                    <!-- Hotline Card -->
+                    <a href="https://wa.me/6287824906090" target="_blank" rel="noopener noreferrer"
+                       class="block bg-gradient-to-r from-green-600 to-emerald-700 hover:from-green-500 hover:to-emerald-600 p-6 rounded-3xl shadow-2xl shadow-green-600/20 transition-all group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-white text-green-600 flex items-center justify-center text-3xl shrink-0 group-hover:scale-110 transition-transform shadow-lg">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-green-100 font-bold uppercase tracking-wider">WhatsApp Hotline</p>
+                                <p class="font-display font-black text-2xl sm:text-3xl text-white tracking-tight">087824906090</p>
+                                <p class="text-xs text-green-100/90 mt-0.5">Klik untuk chat langsung</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Info Workshop -->
+                    <div class="glass p-6 rounded-3xl space-y-4">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-cyber-red/20 text-cyber-red flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-location-dot text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">Alamat Workshop</h4>
+                                <p class="text-sm text-slate-400 mt-0.5">Tirto Samborejo, Kec. Tirto, Kabupaten Pekalongan, Jawa Tengah</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-cyber-yellow/20 text-cyber-yellow flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-motorcycle text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">Layanan Free Jemput</h4>
+                                <p class="text-sm text-slate-400 mt-0.5">Gratis penjemputan unit servis untuk area tertentu di sekitar Tirto & Pekalongan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kanan: Form Booking -->
+                <div class="lg:col-span-7 glass-strong p-6 sm:p-8 rounded-[2rem] shadow-2xl">
+                    <h3 class="font-display font-black text-2xl text-white mb-1">Form Booking & Estimasi Biaya</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mb-6">Pesan akan otomatis terformat dan langsung terkirim ke WhatsApp ATSA CELL (0878-2490-6090).</p>
+
+                    <form id="booking-form" onsubmit="kirimBookingWA(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="nama" class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Nama Anda</label>
+                                <input type="text" id="nama" required placeholder="Contoh: Budi Santoso"
+                                       class="w-full px-4 py-3 rounded-xl bg-cyber-bg/80 border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyber-yellow">
+                            </div>
+                            <div>
+                                <label for="kategori" class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Kategori Servis</label>
+                                <select id="kategori"
+                                        class="w-full px-4 py-3 rounded-xl bg-cyber-bg border border-white/15 text-white text-sm focus:outline-none focus:border-cyber-yellow">
+                                    <option value="Servis HP">Servis HP / Ganti LCD</option>
+                                    <option value="Servis Printer">Servis Printer / Cleaning</option>
+                                    <option value="Konsultasi Lainnya">Konsultasi Lainnya</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="perangkat" class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Merk & Tipe Perangkat</label>
+                                <input type="text" id="perangkat" required placeholder="Contoh: Samsung A51 / Epson L3110"
+                                       class="w-full px-4 py-3 rounded-xl bg-cyber-bg/80 border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyber-yellow">
+                            </div>
+                            <div>
+                                <label for="metode" class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Metode Layanan</label>
+                                <select id="metode"
+                                        class="w-full px-4 py-3 rounded-xl bg-cyber-bg border border-white/15 text-white text-sm focus:outline-none focus:border-cyber-yellow">
+                                    <option value="Datang ke Lokasi">Datang Langsung ke Lokasi</option>
+                                    <option value="Request Free Jemput">Request Free Jemput (Area Tertentu)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="keluhan" class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Detail Keluhan / Kerusakan</label>
+                            <textarea id="keluhan" rows="3" required placeholder="Ceritakan kerusakan yang dialami..."
+                                      class="w-full px-4 py-3 rounded-xl bg-cyber-bg/80 border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyber-yellow"></textarea>
+                        </div>
+
+                        <button type="submit"
+                                class="w-full bg-gradient-to-r from-cyber-yellow to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-cyber-bg font-display font-black text-base py-4 px-6 rounded-2xl shadow-xl shadow-cyber-yellow/20 flex items-center justify-center gap-3 transition-all hover:scale-[1.01]">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span>Kirim Konsultasi via WhatsApp</span>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative z-10 bg-cyber-card border-t border-white/10 pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 pb-8 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="bg-cyber-yellow text-cyber-bg px-3.5 py-2 rounded-xl flex items-center gap-2 font-display font-black text-lg">
+                        <i class="fa-solid fa-walkie-talkie"></i>
+                        <span>ATSA CELL</span>
+                    </div>
+                    <span class="text-sm text-slate-400">Tirto Samborejo, Pekalongan</span>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-6 text-sm text-slate-400">
+                    <a href="#layanan" class="hover:text-cyber-yellow transition-colors">Servis HP</a>
+                    <a href="#layanan" class="hover:text-cyber-yellow transition-colors">Servis Printer</a>
+                    <a href="#promo" class="hover:text-cyber-yellow transition-colors">Promo LCD</a>
+                    <a href="#testimoni" class="hover:text-cyber-yellow transition-colors">Testimoni</a>
+                    <a href="#konsultasi" class="hover:text-cyber-yellow transition-colors">Konsultasi</a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>&copy; <span id="year"></span> ATSA CELL Pekalongan. Solusi Cepat, Harga Bersahabat!</p>
+                <p class="text-cyber-yellow font-bold">WA: 0878-2490-6090</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/6287824906090?text=Halo%20ATSA%20CELL,%20saya%20ingin%20konsultasi%20servis." target="_blank" rel="noopener noreferrer"
+       aria-label="Chat WhatsApp ATSA CELL"
+       class="fixed bottom-5 right-5 z-50 bg-green-500 hover:bg-green-400 text-white w-14 h-14 sm:w-auto sm:px-5 sm:py-3.5 rounded-full shadow-2xl shadow-green-500/40 flex items-center justify-center gap-2.5 transition-transform hover:scale-105 border-2 border-white/80">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+        <span class="hidden sm:inline font-bold text-sm">Chat WA</span>
+    </a>
+
+    <!-- Toast Notification -->
+    <div id="toast-box" class="fixed top-24 right-5 z-50 hidden glass-strong border-cyber-yellow text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm">
+        <i class="fa-solid fa-circle-check text-cyber-yellow text-xl"></i>
+        <p id="toast-message" class="text-sm font-medium"></p>
+    </div>
+
+    <!-- Modal Tambah Testimoni -->
+    <div id="modal-testimoni" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-strong rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-white/20 relative">
+            <button onclick="tutupModalTestimoni()" aria-label="Tutup" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="font-display font-black text-2xl text-white mb-1">Tulis Testimoni</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mb-5">Bagikan pengalaman servis Anda di ATSA CELL.</p>
+
+            <form onsubmit="tambahTestimoni(event)" class="space-y-4">
+                <div>
+                    <label for="testi-nama" class="block text-xs font-bold text-slate-300 uppercase mb-1">Nama Anda</label>
+                    <input type="text" id="testi-nama" required placeholder="Contoh: Rina Wulandari"
+                           class="w-full px-4 py-2.5 rounded-xl bg-cyber-bg border border-white/15 text-white text-sm focus:outline-none focus:border-cyber-yellow">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="testi-layanan" class="block text-xs font-bold text-slate-300 uppercase mb-1">Layanan</label>
+                        <select id="testi-layanan" class="w-full px-3 py-2.5 rounded-xl bg-cyber-bg border border-white/15 text-white text-sm outline-none">
+                            <option value="Servis HP">Servis HP</option>
+                            <option value="Ganti LCD HP">Ganti LCD HP</option>
+                            <option value="Servis Printer">Servis Printer</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="testi-lokasi" class="block text-xs font-bold text-slate-300 uppercase mb-1">Asal Daerah</label>
+                        <input type="text" id="testi-lokasi" required placeholder="Tirto, Pekalongan"
+                               class="w-full px-3 py-2.5 rounded-xl bg-cyber-bg border border-white/15 text-white text-sm outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="testi-pesan" class="block text-xs font-bold text-slate-300 uppercase mb-1">Ulasan Anda</label>
+                    <textarea id="testi-pesan" rows="3" required placeholder="Ceritakan kepuasan pelayanan & hasil servis..."
+                              class="w-full px-4 py-2.5 rounded-xl bg-cyber-bg border border-white/15 text-white text-sm focus:outline-none focus:border-cyber-yellow"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-cyber-yellow hover:bg-amber-400 text-cyber-bg font-display font-black py-3.5 rounded-2xl shadow-lg transition-all">
+                    Kirim Testimoni
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript Interaktif -->
+    <script>
+        // Set tahun otomatis
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Scroll Reveal Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => observer.observe(el));
+
+        // Toast Notification
+        function showToast(msg) {
+            const toast = document.getElementById('toast-box');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        // Pilih Layanan dari Kartu
+        function selectService(kategoriNama) {
+            document.getElementById('kategori').value = kategoriNama;
+            document.getElementById('konsultasi').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('perangkat').focus();
+            showToast(`Kategori "${kategoriNama}" dipilih. Lengkapi detail perangkat Anda.`);
+        }
+
+        // Quick Brand Picker untuk Cek Harga LCD
+        function pilihMerk(merk) {
+            const input = document.getElementById('tipe-hp-input');
+            input.value = merk;
+            input.focus();
+        }
+
+        // Cek Harga LCD via WhatsApp
+        function cekHargaLCD() {
+            const tipeHP = document.getElementById('tipe-hp-input').value.trim();
+            if (!tipeHP) {
+                showToast('Ketik merk & tipe HP Anda terlebih dahulu.');
+                document.getElementById('tipe-hp-input').focus();
+                return;
+            }
+            const pesan = `Halo ATSA CELL Pekalongan, saya mau tanya estimasi harga ganti LCD (Promo Free Tempered Glass) untuk tipe HP: *${tipeHP}*. Apakah stok tersedia?`;
+            window.open(`https://wa.me/6287824906090?text=${encodeURIComponent(pesan)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // Kirim Form Booking ke WhatsApp (087824906090)
+        function kirimBookingWA(event) {
+            event.preventDefault();
+            const nama = document.getElementById('nama').value.trim();
+            const kategori = document.getElementById('kategori').value;
+            const perangkat = document.getElementById('perangkat').value.trim();
+            const metode = document.getElementById('metode').value;
+            const keluhan = document.getElementById('keluhan').value.trim();
+
+            const pesanWA = `Halo *ATSA CELL Pekalongan*, saya ingin konsultasi / booking servis:\n\n` +
+                            `• *Nama:* ${nama}\n` +
+                            `• *Kategori:* ${kategori}\n` +
+                            `• *Perangkat:* ${perangkat}\n` +
+                            `• *Metode Layanan:* ${metode}\n` +
+                            `• *Keluhan:* ${keluhan}\n\n` +
+                            `Mohon info estimasi biaya dan waktunya. Terima kasih!`;
+
+            window.open(`https://wa.me/6287824906090?text=${encodeURIComponent(pesanWA)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // Modal Testimoni
+        function bukaModalTestimoni() {
+            document.getElementById('modal-testimoni').classList.remove('hidden');
+        }
+
+        function tutupModalTestimoni() {
+            document.getElementById('modal-testimoni').classList.add('hidden');
+        }
+
+        function tambahTestimoni(event) {
+            event.preventDefault();
+            const nama = document.getElementById('testi-nama').value.trim();
+            const layanan = document.getElementById('testi-layanan').value;
+            const lokasi = document.getElementById('testi-lokasi').value.trim();
+            const pesan = document.getElementById('testi-pesan').value.trim();
+            const inisial = nama.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+
+            const grid = document.getElementById('testimoni-grid');
+            const card = document.createElement('div');
+            card.className = 'glass p-6 rounded-3xl border-cyber-yellow/60 transition-all flex flex-col justify-between space-y-5';
+            card.innerHTML = `
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex text-cyber-yellow text-sm gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="bg-cyber-yellow/15 text-cyber-yellow text-[11px] font-bold px-2.5 py-1 rounded-full">${layanan}</span>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed italic">"${pesan.replace(/</g, "&lt;").replace(/>/g, "&gt;")}"</p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cyber-yellow to-amber-500 text-cyber-bg font-display font-black flex items-center justify-center text-sm shrink-0">${inisial}</div>
+                    <div>
+                        <h4 class="font-bold text-sm text-white">${nama.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</h4>
+                        <p class="text-xs text-slate-400">${lokasi.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
+                    </div>
+                </div>
+            `;
+            grid.prepend(card);
+            event.target.reset();
+            tutupModalTestimoni();
+            showToast('Terima kasih! Testimoni Anda berhasil ditambahkan.');
+        }
+    </script>
+</body>
+</html>
+```
