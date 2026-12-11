@@ -55,8 +55,8 @@
                             '100%': { transform: 'translateX(-50%)' },
                         },
                         float: {
-                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
-                            '50%': { transform: 'translateY(-12px) rotate(1deg)' },
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
                         },
                         spinReverse: {
                             '0%': { transform: 'rotate(360deg)' },
@@ -67,8 +67,8 @@
                             '100%': { transform: 'translateY(420%)' },
                         },
                         pulseGlow: {
-                            '0%, 100%': { opacity: '0.5', transform: 'scale(1)' },
-                            '50%': { opacity: '1', transform: 'scale(1.05)' },
+                            '0%, 100%': { opacity: '0.45' },
+                            '50%': { opacity: '0.85' },
                         },
                         borderFlow: {
                             '0%, 100%': { backgroundPosition: '0% 50%' },
@@ -81,6 +81,13 @@
     </script>
 
     <style>
+        /* Kunci viewport agar tidak pernah auto-zoom / melebar ke samping di HP */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            position: relative;
+        }
+
         /* Glassmorphism Hologram */
         .holo-glass {
             background: rgba(7, 15, 36, 0.62);
@@ -146,16 +153,16 @@
         ::-webkit-scrollbar-thumb:hover { background: #FFD600; }
     </style>
 </head>
-<body class="bg-quantum-bg text-slate-200 font-sans antialiased selection:bg-quantum-yellow selection:text-quantum-bg overflow-x-hidden">
+<body class="bg-quantum-bg text-slate-200 font-sans antialiased selection:bg-quantum-yellow selection:text-quantum-bg overflow-x-hidden w-full">
 
     <!-- LIVE 3D QUANTUM HOLOGRAM BACKGROUND (Three.js) -->
     <canvas id="quantum-3d-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
-    <!-- Ambient Glow Orbs -->
-    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div class="absolute -top-32 -left-24 w-[520px] h-[520px] bg-quantum-blue/20 rounded-full blur-[130px] animate-pulse-glow"></div>
-        <div class="absolute top-1/2 -right-32 w-[480px] h-[480px] bg-quantum-cyan/15 rounded-full blur-[140px] animate-pulse-glow"></div>
-        <div class="absolute -bottom-32 left-1/4 w-[500px] h-[400px] bg-quantum-yellow/10 rounded-full blur-[140px] animate-pulse-glow"></div>
+    <!-- Ambient Glow Orbs (Terkunci di dalam layar agar tidak memicu horizontal overflow) -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden max-w-full">
+        <div class="absolute top-0 left-0 w-72 sm:w-[450px] h-72 sm:h-[450px] bg-quantum-blue/20 rounded-full blur-[120px] animate-pulse-glow"></div>
+        <div class="absolute top-1/2 right-0 w-72 sm:w-[420px] h-72 sm:h-[420px] bg-quantum-cyan/15 rounded-full blur-[130px] animate-pulse-glow"></div>
+        <div class="absolute bottom-0 left-1/4 w-72 sm:w-[450px] h-72 sm:h-[360px] bg-quantum-yellow/10 rounded-full blur-[130px] animate-pulse-glow"></div>
     </div>
 
     <!-- Floating Holographic Navbar -->
@@ -303,11 +310,11 @@
                 </div>
 
                 <!-- Kolom Kanan: Holographic Diagnostic Chamber -->
-                <div class="lg:col-span-5 relative">
-                    <div class="relative mx-auto max-w-md">
-                        <!-- Cincin Giroskop 3D Berputar -->
-                        <div class="absolute -inset-8 border-2 border-dashed border-quantum-cyan/35 rounded-full animate-spin-slow pointer-events-none"></div>
-                        <div class="absolute -inset-3 border border-dotted border-quantum-yellow/45 rounded-full animate-spin-reverse pointer-events-none"></div>
+                <div class="lg:col-span-5 relative overflow-visible">
+                    <div class="relative mx-auto max-w-md px-2 sm:px-0">
+                        <!-- Cincin Giroskop 3D Berputar (Dibatasi agar tidak keluar layar HP) -->
+                        <div class="hidden sm:block absolute -inset-6 border-2 border-dashed border-quantum-cyan/35 rounded-full animate-spin-slow pointer-events-none"></div>
+                        <div class="absolute -inset-2 border border-dotted border-quantum-yellow/45 rounded-full animate-spin-reverse pointer-events-none"></div>
 
                         <!-- Animated Neon Outer Frame -->
                         <div class="neon-border-animated p-[2px] rounded-[2.1rem] shadow-2xl">
@@ -367,7 +374,7 @@
                         </div>
 
                         <!-- Floating Promo Badge -->
-                        <div class="absolute -top-5 -right-2 sm:-right-6 bg-gradient-to-br from-quantum-red to-rose-700 text-white px-4 py-3 rounded-2xl shadow-2xl border-2 border-quantum-yellow animate-float">
+                        <div class="absolute -top-4 right-1 sm:-right-5 bg-gradient-to-br from-quantum-red to-rose-700 text-white px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-2xl shadow-2xl border-2 border-quantum-yellow animate-float">
                             <p data-i18n="promo_badge_top" class="text-[10px] font-mono font-bold uppercase tracking-widest text-yellow-200">Promo Spesial</p>
                             <p class="font-display font-black text-2xl leading-none mt-0.5">Rp170.000</p>
                             <p class="text-[10px] font-extrabold bg-white text-quantum-red px-2 py-0.5 rounded-md mt-1.5 text-center">+ FREE TEMPERED GLASS</p>
