@@ -288,7 +288,7 @@
                         <a href="#lucky-draw"
                            class="w-full sm:w-auto holo-glass hover:bg-white/10 text-quantum-cyan font-bold text-base sm:text-lg px-7 py-4 rounded-2xl flex items-center justify-center gap-2.5 transition-all hover:-translate-y-1 border border-quantum-cyan/50 shadow-lg shadow-quantum-cyan/15">
                             <i class="fa-solid fa-gift text-quantum-yellow animate-bounce"></i>
-                            <span data-i18n="hero_cta_spin">Spin Diskon s/d 50%</span>
+                            <span id="hero-spin-label" data-i18n="hero_cta_spin">Spin Diskon Tahun Baru s/d 50%</span>
                         </a>
                     </div>
 
@@ -397,17 +397,17 @@
                 <!-- Kolom Kiri: Info & Hasil Undian -->
                 <div class="lg:col-span-6 space-y-5 text-center lg:text-left">
                     <div class="inline-flex items-center gap-2 bg-quantum-yellow/15 border border-quantum-yellow/50 text-quantum-yellow font-mono font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full">
-                        <i class="fa-solid fa-dice"></i>
-                        <span data-i18n="ld_badge">QUANTUM LUCKY DRAW • SPESIAL SERVIS HP</span>
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span id="ld-badge-text" data-i18n="ld_badge">SPESIAL TAHUN BARU • BERLAKU S/D 2 JANUARI</span>
                     </div>
 
                     <h2 class="font-display font-black text-3xl sm:text-5xl text-white leading-tight">
-                        <span data-i18n="ld_title_1">Putar & Menangkan</span> <br>
-                        <span data-i18n="ld_title_2" class="text-transparent bg-clip-text bg-gradient-to-r from-quantum-yellow via-amber-300 to-quantum-cyan">Diskon Sparepart s/d 50%!</span>
+                        <span id="ld-title-1" data-i18n="ld_title_1">Lucky Draw Tahun Baru</span> <br>
+                        <span id="ld-title-2" data-i18n="ld_title_2" class="text-transparent bg-clip-text bg-gradient-to-r from-quantum-yellow via-amber-300 to-quantum-cyan">Diskon Sparepart s/d 50%!</span>
                     </h2>
 
-                    <p data-i18n="ld_desc" class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                        Dapatkan potongan harga langsung untuk penggantian sparepart HP (Baterai, Connector Cas, Fleksibel Tombol, Speaker, hingga LCD) dengan diskon maksimal hingga <strong class="text-quantum-yellow">50%</strong> dari harga normal!
+                    <p id="ld-desc-text" data-i18n="ld_desc" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Rayakan <strong class="text-quantum-yellow">Promo Spesial Tahun Baru</strong> ATSA CELL! Putar roda undian untuk mendapatkan diskon sparepart HP hingga <strong class="text-quantum-yellow">50%</strong> (berlaku s/d <strong class="text-white">2 Januari</strong>). Setelah 2 Januari, undian kembali ke mode reguler diskon 15%.
                     </p>
 
                     <!-- Box Hasil Undian -->
@@ -440,7 +440,7 @@
                             <i class="fa-solid fa-rotate text-xl"></i>
                             <span id="ld-spin-btn-text" data-i18n="ld_btn_spin">PUTAR LUCKY DRAW</span>
                         </button>
-                        <span data-i18n="ld_note" class="text-xs text-slate-400 font-mono">*Maks. diskon 50% • Kesempatan 1x per hari</span>
+                        <span id="ld-note-text" data-i18n="ld_note" class="text-xs text-slate-400 font-mono">*Promo Tahun Baru s/d 2 Jan • 1x spin/hari</span>
                     </div>
                 </div>
 
@@ -466,6 +466,179 @@
                             <span>SPIN</span>
                         </button>
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Layanan Utama (Servis HP & Servis Printer) -->
+    <section id="layanan" class="relative z-10 py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 space-y-3 reveal">
+            <span data-i18n="srv_badge" class="text-quantum-cyan font-mono font-bold text-xs uppercase tracking-widest">Layanan Spesialis Kami</span>
+            <h2 class="font-display font-black text-3xl sm:text-5xl text-white">
+                <span data-i18n="srv_title_1">Perbaikan Cepat &</span> <span data-i18n="srv_title_2" class="text-quantum-yellow">Tuntas</span>
+            </h2>
+            <p data-i18n="srv_subtitle" class="text-slate-400 text-sm sm:text-base">
+                Kami menangani berbagai kerusakan smartphone maupun printer dengan peralatan standar teknisi modern.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 reveal">
+            <!-- Kartu 1: Servis HP -->
+            <div class="spotlight-card holo-glass rounded-[2rem] p-6 sm:p-8 border border-quantum-yellow/30 flex flex-col justify-between space-y-6">
+                <div>
+                    <div class="flex items-center justify-between gap-4 pb-6 border-b border-white/10">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-quantum-yellow text-quantum-bg flex items-center justify-center text-2xl shadow-lg shadow-quantum-yellow/25">
+                                <i class="fa-solid fa-mobile-screen-button"></i>
+                            </div>
+                            <h3 data-i18n="card_hp_title" class="font-display font-black text-2xl text-white">Servis HP</h3>
+                        </div>
+                        <span class="bg-quantum-red text-white text-xs font-extrabold px-3 py-1 rounded-full animate-pulse">FREE TG</span>
+                    </div>
+
+                    <ul class="mt-6 space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-quantum-yellow mt-1"></i>
+                            <div>
+                                <p data-i18n="hp_item1_t" class="font-bold text-white text-sm sm:text-base">Ganti LCD / Layar</p>
+                                <p data-i18n="hp_item1_d" class="text-xs text-slate-400">Layar pecah, bergaris, blank, atau touchscreen macet. (FREE Tempered Glass)</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-quantum-yellow mt-1"></i>
+                            <div>
+                                <p data-i18n="hp_item2_t" class="font-bold text-white text-sm sm:text-base">Ganti Connector (Charger)</p>
+                                <p data-i18n="hp_item2_d" class="text-xs text-slate-400">Solusi HP tidak bisa dicas, cas longgar, atau pengisian daya lambat.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-quantum-yellow mt-1"></i>
+                            <div>
+                                <p data-i18n="hp_item3_t" class="font-bold text-white text-sm sm:text-base">Ganti / Servis Komponen HP</p>
+                                <p data-i18n="hp_item3_d" class="text-xs text-slate-400">Baterai kembung/drop, speaker sember, mic mati, kamera buram, dll.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-quantum-yellow mt-1"></i>
+                            <div>
+                                <p data-i18n="hp_item4_t" class="font-bold text-white text-sm sm:text-base">Perbaikan Tombol (Power, Volume, dll)</p>
+                                <p data-i18n="hp_item4_d" class="text-xs text-slate-400">Tombol keras, mendem, lepas, atau fleksibel tombol putus.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-quantum-yellow mt-1"></i>
+                            <div>
+                                <p data-i18n="hp_item5_t" class="font-bold text-white text-sm sm:text-base">Dll. (Software, Lupa Pola, Mati Total)</p>
+                                <p data-i18n="hp_item5_d" class="text-xs text-slate-400">Bootloop, lupa sandi/akun, terkena air, hingga pengecekan mesin.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <button type="button" onclick="selectService('Servis HP')"
+                        class="w-full bg-quantum-yellow hover:bg-amber-400 text-quantum-bg font-display font-black py-3.5 px-6 rounded-2xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-quantum-yellow/20">
+                    <span data-i18n="btn_order_hp">Pesan Servis HP Sekarang</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- Kartu 2: Servis Printer -->
+            <div class="spotlight-card holo-glass rounded-[2rem] p-6 sm:p-8 border border-quantum-cyan/30 flex flex-col justify-between space-y-6">
+                <div>
+                    <div class="flex items-center justify-between gap-4 pb-6 border-b border-white/10">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-quantum-cyan text-quantum-bg flex items-center justify-center text-2xl shadow-lg shadow-quantum-cyan/25">
+                                <i class="fa-solid fa-print"></i>
+                            </div>
+                            <h3 data-i18n="card_printer_title" class="font-display font-black text-2xl text-white">Servis Printer</h3>
+                        </div>
+                        <span data-i18n="badge_office" class="bg-quantum-cyan/15 text-quantum-cyan border border-quantum-cyan/30 text-[11px] font-bold px-3 py-1 rounded-full">KANTOR & RUMAH</span>
+                    </div>
+
+                    <ul class="mt-6 space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-quantum-cyan mt-1"></i>
+                            <div>
+                                <p data-i18n="pr_item1_t" class="font-bold text-white text-sm sm:text-base">Perbaikan Printer (Tidak Bisa Print)</p>
+                                <p data-i18n="pr_item1_d" class="text-xs text-slate-400">Lampu indikator blinking, kertas macet (paper jam), atau tidak terdeteksi.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-quantum-cyan mt-1"></i>
+                            <div>
+                                <p data-i18n="pr_item2_t" class="font-bold text-white text-sm sm:text-base">Cleaning Printer</p>
+                                <p data-i18n="pr_item2_d" class="text-xs text-slate-400">Head cleaning mendalam agar hasil cetak kembali tajam & tidak bergaris.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-quantum-cyan mt-1"></i>
+                            <div>
+                                <p data-i18n="pr_item3_t" class="font-bold text-white text-sm sm:text-base">Ganti Sparepart (Optional)</p>
+                                <p data-i18n="pr_item3_d" class="text-xs text-slate-400">Penggantian roller penarik kertas, cartridge, selang infus, sensor, dll.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-quantum-cyan mt-1"></i>
+                            <div>
+                                <p data-i18n="pr_item4_t" class="font-bold text-white text-sm sm:text-base">Setting Printer (USB / WIFI)</p>
+                                <p data-i18n="pr_item4_d" class="text-xs text-slate-400">Instalasi driver laptop/PC, koneksi WiFi, & sharing printer jaringan kantor.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-quantum-cyan mt-1"></i>
+                            <div>
+                                <p data-i18n="pr_item5_t" class="font-bold text-white text-sm sm:text-base">Dll. (Resetter Ink Pad / Absorber)</p>
+                                <p data-i18n="pr_item5_d" class="text-xs text-slate-400">Reset printer Epson/Canon/HP yang error minta reset bantalan tinta.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <button type="button" onclick="selectService('Servis Printer')"
+                        class="w-full bg-gradient-to-r from-quantum-blue to-quantum-cyan hover:opacity-95 text-quantum-bg font-display font-black py-3.5 px-6 rounded-2xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-quantum-cyan/20">
+                    <span data-i18n="btn_order_printer">Pesan Servis Printer Sekarang</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Promo LCD + Cek Harga Cepat -->
+    <section id="promo" class="relative z-10 py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="neon-border-animated p-[2px] rounded-[2.5rem] shadow-2xl">
+            <div class="holo-glass-strong rounded-[2.4rem] p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-6 space-y-4 text-center lg:text-left">
+                    <span data-i18n="promo_tag" class="inline-block bg-quantum-red text-white text-xs font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider">
+                        Perbaikan LCD Free Tempered Glass!
+                    </span>
+                    <div>
+                        <p data-i18n="promo_start" class="text-slate-300 font-display font-bold text-lg sm:text-xl">Harga LCD Mulai</p>
+                        <h3 class="font-display font-black text-4xl sm:text-6xl text-quantum-yellow tracking-tight">Rp170.000</h3>
+                        <p data-i18n="promo_exc" class="text-xs sm:text-sm text-slate-400 font-semibold mt-1">(Kecuali AMOLED)</p>
+                    </div>
+                    <div data-i18n="promo_bonus" class="inline-block bg-quantum-yellow/15 border border-quantum-yellow/50 text-quantum-yellow font-display font-black text-xs sm:text-sm px-4 py-2 rounded-xl">
+                        BONUS LANGSUNG + FREE TEMPERED GLASS!
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 holo-glass p-6 rounded-3xl space-y-4 border border-quantum-cyan/30">
+                    <h4 data-i18n="promo_check_title" class="font-display font-bold text-lg text-white">Cek Harga LCD Tipe HP Kamu</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="pilihMerk('Samsung ')" class="text-xs bg-white/10 hover:bg-quantum-cyan hover:text-quantum-bg px-3 py-1.5 rounded-lg font-semibold transition-colors">Samsung</button>
+                        <button type="button" onclick="pilihMerk('Xiaomi / Redmi ')" class="text-xs bg-white/10 hover:bg-quantum-cyan hover:text-quantum-bg px-3 py-1.5 rounded-lg font-semibold transition-colors">Xiaomi</button>
+                        <button type="button" onclick="pilihMerk('OPPO ')" class="text-xs bg-white/10 hover:bg-quantum-cyan hover:text-quantum-bg px-3 py-1.5 rounded-lg font-semibold transition-colors">OPPO</button>
+                        <button type="button" onclick="pilihMerk('Vivo ')" class="text-xs bg-white/10 hover:bg-quantum-cyan hover:text-quantum-bg px-3 py-1.5 rounded-lg font-semibold transition-colors">Vivo</button>
+                        <button type="button" onclick="pilihMerk('Realme ')" class="text-xs bg-white/10 hover:bg-quantum-cyan hover:text-quantum-bg px-3 py-1.5 rounded-lg font-semibold transition-colors">Realme</button>
+                        <button type="button" onclick="pilihMerk('Infinix ')" class="text-xs bg-white/10 hover:bg-quantum-cyan hover:text-quantum-bg px-3 py-1.5 rounded-lg font-semibold transition-colors">Infinix</button>
+                    </div>
+                    <input type="text" id="tipe-hp-input" data-i18n-placeholder="promo_placeholder" placeholder="Ketik Merk & Tipe HP (misal: Redmi Note 10)..."
+                           class="w-full px-4 py-3.5 rounded-xl bg-quantum-bg border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-quantum-yellow">
+                    <button type="button" onclick="cekHargaLCD()"
+                            class="w-full bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white font-display font-black py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/25 transition-all">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span data-i18n="promo_btn_wa">Tanya Harga LCD via WA</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -516,8 +689,8 @@
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal">
                 <div class="max-w-2xl space-y-3">
                     <div class="inline-flex items-center gap-2 bg-quantum-yellow/15 border border-quantum-yellow/40 text-quantum-yellow font-mono font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                        <span data-i18n="rev_badge">LIVE PUBLIC REVIEWS</span>
+                        <span id="rev-sync-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span id="rev-sync-status" data-i18n="rev_badge">LIVE PUBLIC REVIEWS</span>
                     </div>
                     <h2 class="font-display font-black text-3xl sm:text-5xl text-white">
                         <span data-i18n="rev_title_1">Dipercaya Warga</span> <span class="text-quantum-yellow">Pekalongan</span>
@@ -527,7 +700,7 @@
                     </p>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-4">
+                <div class="flex flex-wrap items-center gap-3 sm:gap-4">
                     <div class="holo-glass px-5 py-3 rounded-2xl flex items-center gap-3">
                         <div class="text-quantum-yellow text-3xl font-display font-black">4.9</div>
                         <div class="text-xs">
@@ -537,7 +710,12 @@
                             <span data-i18n="rev_rating" class="text-slate-400">Rating Kepuasan</span>
                         </div>
                     </div>
-                    <button onclick="bukaModalTestimoni()"
+                    <button type="button" onclick="muatUlangUlasan()" title="Muat Ulang Ulasan"
+                            class="holo-glass hover:bg-white/10 text-quantum-cyan border border-quantum-cyan/40 px-4 py-3.5 rounded-2xl text-sm font-bold flex items-center gap-2 transition-all">
+                        <i id="refresh-rev-icon" class="fa-solid fa-arrows-rotate"></i>
+                        <span class="hidden sm:inline">Refresh</span>
+                    </button>
+                    <button type="button" onclick="bukaModalTestimoni()"
                             class="bg-quantum-yellow hover:bg-amber-400 text-quantum-bg font-display font-black px-5 py-3.5 rounded-2xl text-sm flex items-center gap-2 shadow-lg shadow-quantum-yellow/25 transition-all hover:scale-105">
                         <i class="fa-solid fa-pen-to-square"></i>
                         <span data-i18n="rev_btn_write">Tulis Ulasan</span>
@@ -824,14 +1002,31 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'atsa-cell-pekalongan';
+        const rawAppId = typeof __app_id !== 'undefined' ? String(__app_id) : 'atsa-cell-pekalongan';
+        const appId = rawAppId.replace(/[^a-zA-Z0-9_-]/g, '_');
         const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
 
         let db = null;
         let auth = null;
         let currentUser = null;
+        let unsubscribeReviews = null;
+
+        function setSyncBadge(isCloudOnline, count = 0) {
+            const dot = document.getElementById('rev-sync-dot');
+            const label = document.getElementById('rev-sync-status');
+            if (!dot || !label) return;
+            if (isCloudOnline) {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping';
+                label.textContent = count > 0
+                    ? `LIVE CLOUD SYNC • ${count} ULASAN PUBLIK`
+                    : 'LIVE CLOUD SYNC • ULASAN PUBLIK AKTIF';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+                label.textContent = 'ULASAN PELANGGAN';
+            }
+        }
 
         function renderTestimoniCard(data, isNew = false) {
             const nama = data.nama || 'Pelanggan';
@@ -871,48 +1066,103 @@
             return card;
         }
 
-        async function initCloudTestimonials() {
-            if (!firebaseConfig) return;
-            try {
+        function renderDaftarUlasan(items) {
+            const grid = document.getElementById('testimoni-grid');
+            if (!grid) return;
+            grid.querySelectorAll('.dynamic-testimoni').forEach(el => el.remove());
+
+            items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+            for (let i = items.length - 1; i >= 0; i--) {
+                const card = renderTestimoniCard(items[i], true);
+                grid.prepend(card);
+            }
+        }
+
+        async function pastikanAuthSiap() {
+            if (!firebaseConfig) return false;
+            if (!db) {
                 const app = initializeApp(firebaseConfig);
                 auth = getAuth(app);
                 db = getFirestore(app);
-
+            }
+            if (!currentUser) {
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
-                    currentUser = cred.user;
+                    try {
+                        const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                        currentUser = cred.user;
+                    } catch (tokenErr) {
+                        const cred = await signInAnonymously(auth);
+                        currentUser = cred.user;
+                    }
                 } else {
                     const cred = await signInAnonymously(auth);
                     currentUser = cred.user;
                 }
+            }
+            return Boolean(db && currentUser);
+        }
 
-                if (!currentUser) return;
+        function pasangListenerUlasanPublik() {
+            if (!db || !currentUser) return;
+            if (unsubscribeReviews) unsubscribeReviews();
 
-                const testiCol = collection(db, 'artifacts', appId, 'public', 'data', 'testimonials');
-                onSnapshot(testiCol, (snapshot) => {
-                    const grid = document.getElementById('testimoni-grid');
-                    grid.querySelectorAll('.dynamic-testimoni').forEach(el => el.remove());
-
-                    const items = [];
-                    snapshot.forEach((doc) => {
-                        items.push({ id: doc.id, ...doc.data() });
-                    });
-
-                    items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-
-                    for (let i = items.length - 1; i >= 0; i--) {
-                        const card = renderTestimoniCard(items[i], true);
-                        grid.prepend(card);
-                    }
-                }, (error) => {
-                    console.error("Gagal sinkronisasi testimoni:", error);
+            const testiCol = collection(db, 'artifacts', appId, 'public', 'data', 'testimonials');
+            unsubscribeReviews = onSnapshot(testiCol, (snapshot) => {
+                const items = [];
+                snapshot.forEach((docSnap) => {
+                    items.push({ id: docSnap.id, ...docSnap.data() });
                 });
+                renderDaftarUlasan(items);
+                setSyncBadge(true, items.length);
+            }, (error) => {
+                console.error("Gagal sinkronisasi real-time ulasan:", error);
+                setSyncBadge(false);
+            });
+        }
+
+        async function initCloudTestimonials() {
+            try {
+                const siap = await pastikanAuthSiap();
+                if (!siap) {
+                    setSyncBadge(false);
+                    return;
+                }
+                pasangListenerUlasanPublik();
             } catch (err) {
-                console.error("Gagal inisialisasi cloud:", err);
+                console.error("Gagal inisialisasi cloud ulasan:", err);
+                setSyncBadge(false);
             }
         }
 
         initCloudTestimonials();
+
+        window.muatUlangUlasan = async function() {
+            const icon = document.getElementById('refresh-rev-icon');
+            if (icon) icon.classList.add('fa-spin');
+            try {
+                const siap = await pastikanAuthSiap();
+                if (siap) {
+                    const testiCol = collection(db, 'artifacts', appId, 'public', 'data', 'testimonials');
+                    const snap = await getDocs(testiCol);
+                    const items = [];
+                    snap.forEach((docSnap) => {
+                        items.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+                    renderDaftarUlasan(items);
+                    setSyncBadge(true, items.length);
+                    pasangListenerUlasanPublik();
+                    showToast(`Berhasil menyinkronkan ${items.length} ulasan publik terbaru.`);
+                } else {
+                    showToast('Mode cloud tidak tersedia pada pratinjau ini.');
+                }
+            } catch (e) {
+                console.error("Gagal refresh ulasan:", e);
+                showToast('Gagal memuat ulang ulasan.');
+            } finally {
+                if (icon) setTimeout(() => icon.classList.remove('fa-spin'), 500);
+            }
+        };
 
         window.tambahTestimoni = async function(event) {
             event.preventDefault();
@@ -927,7 +1177,8 @@
             const pesan = document.getElementById('testi-pesan').value.trim();
 
             try {
-                if (db && currentUser) {
+                const siap = await pastikanAuthSiap();
+                if (siap) {
                     const testiCol = collection(db, 'artifacts', appId, 'public', 'data', 'testimonials');
                     await addDoc(testiCol, {
                         nama,
@@ -937,6 +1188,7 @@
                         createdAt: Date.now(),
                         authorId: currentUser.uid
                     });
+                    pasangListenerUlasanPublik();
                 } else {
                     const grid = document.getElementById('testimoni-grid');
                     grid.prepend(renderTestimoniCard({ nama, layanan, lokasi, pesan }, true));
@@ -946,10 +1198,10 @@
                 tutupModalTestimoni();
                 showToast(currentLang === 'en'
                     ? 'Thank you! Your review is now live for all visitors.'
-                    : 'Terima kasih! Ulasan Anda sudah tersimpan dan tampil untuk semua pengunjung.');
+                    : 'Terima kasih! Ulasan Anda sudah tersimpan di server & tampil untuk semua pengunjung.');
             } catch (error) {
                 console.error("Error simpan ulasan:", error);
-                showToast('Gagal menyimpan ulasan. Silakan coba lagi.');
+                showToast('Gagal menyimpan ulasan ke server. Silakan coba lagi.');
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = originalText;
@@ -980,7 +1232,7 @@
                 hero_tagline: '"Solusi Cepat, Harga Bersahabat!"',
                 hero_desc: 'Layar HP pecah, baterai drop, mati total, atau printer kantor error & tidak bisa cetak? Serahkan pada teknisi ahli ATSA CELL. Pengerjaan presisi berstandar lab modern & Konsultasi 100% Gratis.',
                 hero_cta_book: 'Booking Servis Sekarang',
-                hero_cta_spin: 'Spin Diskon s/d 50%',
+                hero_cta_spin: 'Spin Diskon Tahun Baru s/d 50%',
                 hero_cta_consult: 'Konsultasi Gratis',
                 stat_speed: 'Estimasi Cepat',
                 stat_lcd: 'LCD + Free TG',
@@ -989,14 +1241,14 @@
                 card_hp_title: 'Servis HP',
                 card_printer_title: 'Servis Printer',
                 promo_badge_top: 'Promo Spesial',
-                ld_badge: 'QUANTUM LUCKY DRAW • SPESIAL SERVIS HP',
-                ld_title_1: 'Putar & Menangkan',
+                ld_badge: 'SPESIAL TAHUN BARU • BERLAKU S/D 2 JANUARI',
+                ld_title_1: 'Lucky Draw Tahun Baru',
                 ld_title_2: 'Diskon Sparepart s/d 50%!',
-                ld_desc: 'Dapatkan potongan harga langsung untuk penggantian sparepart HP (Baterai, Connector Cas, Fleksibel Tombol, Speaker, hingga LCD) dengan diskon maksimal hingga 50% dari harga normal!',
+                ld_desc: 'Rayakan Promo Spesial Tahun Baru ATSA CELL! Putar roda undian untuk mendapatkan diskon sparepart HP hingga 50% (berlaku s/d 2 Januari). Setelah 2 Januari, undian otomatis beralih ke diskon reguler 15%.',
                 ld_win_label: 'SELAMAT! VOUCHER ANDA AKTIF',
                 ld_btn_claim: 'Klaim Diskon ke WhatsApp ATSA CELL',
                 ld_btn_spin: 'PUTAR LUCKY DRAW',
-                ld_note: '*Maks. diskon 50% • Kesempatan 1x per hari',
+                ld_note: '*Promo Tahun Baru s/d 2 Jan • 1x spin/hari',
                 srv_badge: 'Layanan Spesialis Kami',
                 srv_title_1: 'Perbaikan Cepat &',
                 srv_title_2: 'Tuntas',
@@ -1082,7 +1334,7 @@
                 hero_tagline: '"Fast Solution, Friendly Prices!"',
                 hero_desc: 'Cracked screen, battery drain, dead motherboard, or office printer error? Trust the expert technicians at ATSA CELL. Precision lab-grade repair & 100% Free Consultation.',
                 hero_cta_book: 'Book Repair Now',
-                hero_cta_spin: 'Spin Up to 50% Off',
+                hero_cta_spin: 'New Year Spin Up to 50% Off',
                 hero_cta_consult: 'Free Consultation',
                 stat_speed: 'Fast Turnaround',
                 stat_lcd: 'LCD + Free TG',
@@ -1091,14 +1343,14 @@
                 card_hp_title: 'Phone Repair',
                 card_printer_title: 'Printer Repair',
                 promo_badge_top: 'Special Promo',
-                ld_badge: 'QUANTUM LUCKY DRAW • PHONE SPAREPART SPECIAL',
-                ld_title_1: 'Spin & Win',
+                ld_badge: 'NEW YEAR SPECIAL • VALID UNTIL JAN 2',
+                ld_title_1: 'New Year Lucky Draw',
                 ld_title_2: 'Up to 50% Sparepart Discount!',
-                ld_desc: 'Get instant discounts on phone sparepart replacements (Battery, Charging Port, Flex Buttons, Speaker, and LCD) with up to 50% off the original price!',
+                ld_desc: 'Celebrate ATSA CELL New Year Special Promo! Spin the wheel for up to 50% off phone spareparts (valid until January 2). After Jan 2, the wheel switches to regular 15% discount.',
                 ld_win_label: 'CONGRATS! YOUR VOUCHER IS ACTIVE',
                 ld_btn_claim: 'Claim Discount via ATSA CELL WhatsApp',
                 ld_btn_spin: 'SPIN LUCKY DRAW',
-                ld_note: '*Max 50% discount • 1 spin per day',
+                ld_note: '*New Year Promo until Jan 2 • 1 spin/day',
                 srv_badge: 'Our Specialist Services',
                 srv_title_1: 'Fast & Complete',
                 srv_title_2: 'Solutions',
@@ -1199,6 +1451,10 @@
                     el.placeholder = translations[lang][key];
                 }
             });
+
+            if (typeof terapkanTemaPeriodeLuckyDraw === 'function') {
+                terapkanTemaPeriodeLuckyDraw();
+            }
         }
 
         // Mobile Menu Toggle
@@ -1289,71 +1545,91 @@
         }
 
         // =====================================================================
-        // QUANTUM LUCKY DRAW ENGINE (DISKON SPAREPART HP MAKSIMAL 50% + ZONK + 1X/HARI)
+        // QUANTUM LUCKY DRAW ENGINE
+        // Periode Spesial Tahun Baru (s/d 2 Januari 2027): Diskon s/d 50%
+        // Periode Reguler (Setelah 2 Januari 2027): Diskon maksimal 15% saja
         // =====================================================================
-        const luckyPrizes = [
+        function isNewYearPromoActive() {
+            const now = new Date();
+            // Berlaku sampai akhir hari tanggal 2 Januari 2027 (23:59:59)
+            const promoDeadline = new Date(2027, 0, 2, 23, 59, 59);
+            return now <= promoDeadline;
+        }
+
+        const isPromoTahunBaru = isNewYearPromoActive();
+
+        // Daftar Hadiah Spesial Tahun Baru (Berlaku s/d 2 Januari)
+        // weight: bobot peluang (semakin kecil angka weight, semakin sulit didapat)
+        const newYearPrizes = [
             {
                 isZonk: false,
+                weight: 1, // Sangat sulit didapat (~1%)
                 label: 'DISKON 50%',
-                sub: 'Baterai / Port Cas',
-                fullTitle: 'Diskon 50% Sparepart Baterai / Connector Cas',
-                desc: 'Potongan 50% (setengah harga!) khusus penggantian baterai atau connector charger HP.',
-                code: 'ATSA-50SP',
+                sub: 'Spesial Tahun Baru',
+                fullTitle: 'Diskon Tahun Baru 50% Sparepart Baterai / Port Cas',
+                desc: 'Promo Spesial Tahun Baru (berlaku s/d 2 Januari)! Potongan 50% khusus penggantian baterai atau connector charger HP.',
+                code: 'NY2027-50SP',
                 color: '#FF2A54',
                 textColor: '#FFFFFF'
             },
             {
                 isZonk: true,
+                weight: 22,
                 label: 'ZONK!',
                 sub: 'Coba Lagi Besok',
                 fullTitle: 'Yah, Belum Beruntung (ZONK)!',
-                desc: 'Kesempatan hari ini sudah terpakai. Silakan kembali lagi besok untuk memutar Lucky Draw, atau konsultasi gratis langsung via WhatsApp!',
+                desc: 'Kesempatan hari ini sudah terpakai. Silakan kembali lagi besok untuk memutar Lucky Draw Tahun Baru (s/d 2 Januari)!',
                 code: 'ZONK',
                 color: '#1E293B',
                 textColor: '#94A3B8'
             },
             {
                 isZonk: false,
+                weight: 14,
                 label: 'DISKON 25%',
-                sub: 'Semua Sparepart',
-                fullTitle: 'Diskon 25% Semua Sparepart Servis HP',
-                desc: 'Potongan 25% dari harga asli untuk berbagai sparepart servis HP pilihan Anda.',
-                code: 'ATSA-25HP',
+                sub: 'Spesial Tahun Baru',
+                fullTitle: 'Diskon Tahun Baru 25% Semua Sparepart HP',
+                desc: 'Promo Spesial Tahun Baru (berlaku s/d 2 Januari)! Potongan 25% dari harga asli untuk sparepart servis HP.',
+                code: 'NY2027-25HP',
                 color: '#FFD600',
                 textColor: '#020612'
             },
             {
                 isZonk: true,
+                weight: 20,
                 label: 'ZONK!',
                 sub: 'Belum Beruntung',
                 fullTitle: 'Yah, Belum Beruntung (ZONK)!',
-                desc: 'Jangan berkecil hati! Kesempatan undian berlaku 1x sehari, coba putar lagi besok atau chat admin untuk promo LCD mulai Rp170.000.',
+                desc: 'Kesempatan undian berlaku 1x sehari, coba putar lagi besok atau chat admin untuk promo LCD mulai Rp170.000.',
                 code: 'ZONK',
                 color: '#0F172A',
                 textColor: '#64748B'
             },
             {
                 isZonk: false,
+                weight: 18,
                 label: 'DISKON 15%',
-                sub: 'Semua Sparepart',
-                fullTitle: 'Diskon 15% Semua Sparepart HP',
-                desc: 'Potongan langsung 15% dari harga normal untuk penggantian komponen/sparepart HP.',
-                code: 'ATSA-15ALL',
+                sub: 'Spesial Tahun Baru',
+                fullTitle: 'Diskon Tahun Baru 15% Semua Sparepart HP',
+                desc: 'Promo Spesial Tahun Baru (berlaku s/d 2 Januari)! Potongan langsung 15% untuk penggantian komponen HP.',
+                code: 'NY2027-15ALL',
                 color: '#062654',
                 textColor: '#00F0FF'
             },
             {
                 isZonk: false,
+                weight: 5, // Cukup jarang didapat
                 label: 'DISKON 35%',
                 sub: 'Tombol & Fleksibel',
-                fullTitle: 'Diskon 35% Tombol Power/Volume & Fleksibel',
-                desc: 'Potongan 35% dari harga asli untuk perbaikan & penggantian fleksibel tombol HP.',
-                code: 'ATSA-35FLX',
+                fullTitle: 'Diskon Tahun Baru 35% Tombol & Fleksibel HP',
+                desc: 'Promo Spesial Tahun Baru (berlaku s/d 2 Januari)! Potongan 35% untuk perbaikan & penggantian fleksibel tombol HP.',
+                code: 'NY2027-35FLX',
                 color: '#0066FF',
                 textColor: '#FFFFFF'
             },
             {
                 isZonk: true,
+                weight: 18,
                 label: 'ZONK!',
                 sub: 'Kurang Beruntung',
                 fullTitle: 'Yah, Kurang Beruntung (ZONK)!',
@@ -1364,27 +1640,160 @@
             },
             {
                 isZonk: false,
+                weight: 2, // Sangat sulit didapat (~2%)
                 label: 'DISKON 40%',
                 sub: 'Speaker / Mic',
-                fullTitle: 'Diskon 40% Sparepart Speaker / Mic / Kamera',
-                desc: 'Potongan 40% dari harga normal untuk penggantian speaker, buzzer, atau mikrofon HP.',
-                code: 'ATSA-40AUD',
+                fullTitle: 'Diskon Tahun Baru 40% Speaker / Mic / Kamera',
+                desc: 'Promo Spesial Tahun Baru (berlaku s/d 2 Januari)! Potongan 40% untuk penggantian speaker, mic, atau kamera HP.',
+                code: 'NY2027-40AUD',
                 color: '#00A8B5',
                 textColor: '#020612'
             }
         ];
 
+        // Daftar Hadiah Reguler (Setelah 2 Januari: Diskon hanya 15% saja)
+        const regularPrizes = [
+            {
+                isZonk: false,
+                weight: 10,
+                label: 'DISKON 15%',
+                sub: 'Baterai / Port Cas',
+                fullTitle: 'Diskon 15% Sparepart Baterai / Connector Cas',
+                desc: 'Potongan 15% dari harga normal untuk penggantian baterai atau connector charger HP.',
+                code: 'ATSA-15BAT',
+                color: '#FFD600',
+                textColor: '#020612'
+            },
+            {
+                isZonk: true,
+                weight: 15,
+                label: 'ZONK!',
+                sub: 'Coba Lagi Besok',
+                fullTitle: 'Yah, Belum Beruntung (ZONK)!',
+                desc: 'Kesempatan hari ini sudah terpakai. Silakan kembali lagi besok untuk memutar Lucky Draw!',
+                code: 'ZONK',
+                color: '#1E293B',
+                textColor: '#94A3B8'
+            },
+            {
+                isZonk: false,
+                weight: 10,
+                label: 'DISKON 15%',
+                sub: 'Semua Sparepart',
+                fullTitle: 'Diskon 15% Semua Sparepart Servis HP',
+                desc: 'Potongan 15% dari harga asli untuk penggantian sparepart servis HP pilihan Anda.',
+                code: 'ATSA-15HP',
+                color: '#0066FF',
+                textColor: '#FFFFFF'
+            },
+            {
+                isZonk: true,
+                weight: 15,
+                label: 'ZONK!',
+                sub: 'Belum Beruntung',
+                fullTitle: 'Yah, Belum Beruntung (ZONK)!',
+                desc: 'Kesempatan undian berlaku 1x sehari, coba putar lagi besok atau chat admin untuk promo LCD mulai Rp170.000.',
+                code: 'ZONK',
+                color: '#0F172A',
+                textColor: '#64748B'
+            },
+            {
+                isZonk: false,
+                weight: 10,
+                label: 'DISKON 15%',
+                sub: 'Tombol & Fleksibel',
+                fullTitle: 'Diskon 15% Tombol Power/Volume & Fleksibel',
+                desc: 'Potongan langsung 15% dari harga normal untuk perbaikan & penggantian fleksibel tombol HP.',
+                code: 'ATSA-15FLX',
+                color: '#062654',
+                textColor: '#00F0FF'
+            },
+            {
+                isZonk: true,
+                weight: 15,
+                label: 'ZONK!',
+                sub: 'Kurang Beruntung',
+                fullTitle: 'Yah, Kurang Beruntung (ZONK)!',
+                desc: 'Kesempatan spin harian Anda sudah digunakan. Coba lagi besok ya! Anda tetap bisa konsultasi servis gratis sekarang.',
+                code: 'ZONK',
+                color: '#1E293B',
+                textColor: '#94A3B8'
+            },
+            {
+                isZonk: false,
+                weight: 10,
+                label: 'DISKON 15%',
+                sub: 'Speaker / Mic',
+                fullTitle: 'Diskon 15% Sparepart Speaker / Mic / Kamera',
+                desc: 'Potongan 15% dari harga asli untuk penggantian speaker, buzzer, atau mikrofon HP.',
+                code: 'ATSA-15AUD',
+                color: '#00A8B5',
+                textColor: '#020612'
+            },
+            {
+                isZonk: true,
+                weight: 15,
+                label: 'ZONK!',
+                sub: 'Coba Esok Hari',
+                fullTitle: 'Yah, Belum Beruntung (ZONK)!',
+                desc: 'Kesempatan hari ini sudah terpakai. Silakan kembali lagi besok untuk memutar Lucky Draw!',
+                code: 'ZONK',
+                color: '#0F172A',
+                textColor: '#64748B'
+            }
+        ];
+
+        const luckyPrizes = isPromoTahunBaru ? newYearPrizes : regularPrizes;
+
+        // Pilih indeks hadiah berdasarkan bobot peluang (weighted probability)
+        function pilihHadiahBerdasarkanBobot(prizes) {
+            const totalWeight = prizes.reduce((sum, item) => sum + (item.weight || 1), 0);
+            let randomRoll = Math.random() * totalWeight;
+            for (let i = 0; i < prizes.length; i++) {
+                randomRoll -= (prizes[i].weight || 1);
+                if (randomRoll <= 0) {
+                    return i;
+                }
+            }
+            return prizes.length - 1;
+        }
+
+        function terapkanTemaPeriodeLuckyDraw() {
+            const heroSpin = document.getElementById('hero-spin-label');
+            const badgeText = document.getElementById('ld-badge-text');
+            const title1 = document.getElementById('ld-title-1');
+            const title2 = document.getElementById('ld-title-2');
+            const descText = document.getElementById('ld-desc-text');
+            const noteText = document.getElementById('ld-note-text');
+
+            if (!isPromoTahunBaru) {
+                if (heroSpin) heroSpin.textContent = currentLang === 'en' ? 'Spin 15% Sparepart Off' : 'Spin Diskon Sparepart 15%';
+                if (badgeText) badgeText.textContent = currentLang === 'en' ? 'REGULAR LUCKY DRAW • PHONE SPAREPART' : 'QUANTUM LUCKY DRAW • SPESIAL SERVIS HP';
+                if (title1) title1.textContent = currentLang === 'en' ? 'Spin & Win' : 'Putar & Menangkan';
+                if (title2) title2.textContent = currentLang === 'en' ? '15% Sparepart Discount!' : 'Diskon Sparepart 15%!';
+                if (descText) {
+                    descText.innerHTML = currentLang === 'en'
+                        ? 'Get an instant <strong class="text-quantum-yellow">15% discount</strong> on phone sparepart replacements (Battery, Charging Port, Flex Buttons, Speaker, etc.)!'
+                        : 'Dapatkan potongan harga langsung sebesar <strong class="text-quantum-yellow">15%</strong> untuk penggantian sparepart HP (Baterai, Connector Cas, Fleksibel Tombol, Speaker, dll)!';
+                }
+                if (noteText) noteText.textContent = currentLang === 'en' ? '*15% discount • 1 spin per day' : '*Diskon 15% • Kesempatan 1x per hari';
+            }
+        }
+
+        terapkanTemaPeriodeLuckyDraw();
+
         let currentWheelRotation = 0;
         let isSpinning = false;
         let wonPrize = null;
 
-        // Kunci penyimpanan harian berdasarkan tanggal lokal (YYYY-MM-DD)
+        // Kunci penyimpanan harian (dipisah antara mode Tahun Baru & mode Reguler setelah 2 Jan)
         function getTodayKey() {
             const now = new Date();
             const y = now.getFullYear();
             const m = String(now.getMonth() + 1).padStart(2, '0');
             const d = String(now.getDate()).padStart(2, '0');
-            return `atsa_luckydraw_${y}-${m}-${d}`;
+            const modeTag = isPromoTahunBaru ? 'ny' : 'reg';
+            return `atsa_luckydraw_${modeTag}_${y}-${m}-${d}`;
         }
 
         function tampilkanHasilUndian(prize) {
@@ -1519,7 +1928,7 @@
             if (centerBtn) centerBtn.disabled = true;
 
             const sliceDeg = 360 / luckyPrizes.length;
-            const chosenIndex = Math.floor(Math.random() * luckyPrizes.length);
+            const chosenIndex = pilihHadiahBerdasarkanBobot(luckyPrizes);
 
             // Hitung sudut agar tengah juring terpilih berhenti tepat di pointer atas (0 derajat)
             const targetCenterDeg = chosenIndex * sliceDeg + sliceDeg / 2;
@@ -1565,10 +1974,14 @@
                 return;
             }
 
+            const infoPeriode = isPromoTahunBaru
+                ? `Promo Spesial Tahun Baru (Berlaku s/d 2 Januari)`
+                : `Promo Reguler Lucky Draw (Diskon 15%)`;
+
             const pesan = `Halo *ATSA CELL Pekalongan*, saya baru saja memutar *Quantum Lucky Draw* di website dan memenangkan hadiah:\n\n` +
                           `🎁 *Hadiah:* ${wonPrize.fullTitle}\n` +
                           `🎟️ *Kode Voucher:* ${wonPrize.code}\n` +
-                          `📌 *Ketentuan:* Potongan maksimal 50% dari harga asli sparepart HP.\n\n` +
+                          `📅 *Program:* ${infoPeriode}\n\n` +
                           `Saya ingin mengklaim diskon ini untuk servis HP saya (Tipe HP: ...). Mohon info selanjutnya ya Admin!`;
 
             window.open(`https://wa.me/6287824906090?text=${encodeURIComponent(pesan)}`, '_blank', 'noopener,noreferrer');
